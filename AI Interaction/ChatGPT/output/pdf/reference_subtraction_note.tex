@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{microtype,graphicx,booktabs,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,citecolor=teal!65!black]{hyperref}
+\definecolor{ink}{HTML}{18324B}
+\definecolor{blue}{HTML}{246DA0}
+\definecolor{orange}{HTML}{C77429}
+\definecolor{teal}{HTML}{167D86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Reference subtraction and Berry holonomy}
+\fancyhead[R]{\small\sffamily Technical note}
+\fancyfoot[L]{\small\sffamily 8 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\heading}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newtcolorbox{claimbox}{colback=blue!5,colframe=blue!50,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\hypersetup{pdftitle={Reference subtraction: exponential stability and the limits of topology},pdfauthor={Research discussion note}}
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{ink}Reference subtraction of many-body Berry phases\par}
+\vspace{5pt}
+{\large Exponential stability under local cut bends, and why convergence is not topology\par}
+\vspace{4pt}
+{\small Research discussion note \hfill 8 December 2026}
+
+\begin{claimbox}
+\textbf{Answer to the decay question.} The proof below obtains an exponential bound by reducing a \emph{quadratic, finite-range, uniformly gapped} Hamiltonian to its one-particle resolvent. Quadraticity alone is insufficient, and exponential convergence is \emph{not exclusive} to noninteracting systems. The interacting extension needs separate locality and sector-comparison estimates.
+\end{claimbox}
+
+\heading{1. What is proved, and what is assumed}
+This note develops the fixed-bend prescription in the supplied manuscript and companion calculation note [1,2]. It gives a conditional theorem, not a certification of the spectral assumptions for their parameter ranges. Three claims must be distinguished: existence of a thermodynamic limit, invariance under an allowed class of protocol deformations, and identification with anyon monodromy.
+
+Use the physical Berry connection and the relative holonomy
+\begin{equation}
+ A=i\bra{\Psi}\dd\Psi\rangle,\qquad
+ \Gamma_L=\gamma_C-\gamma_R,\qquad Z_L=\e^{i\Gamma_L}=\e^{-i\Theta_L}.
+ \label{eq:conventions}
+\end{equation}
+Here $\Theta_L$ is the forward-overlap phase difference in [2]; all loop phases include their closing overlap. Set $\alpha=\Phi_x$, $\beta=\Phi_y$. The paths are
+\begin{align}
+ C &: (0,0)\to(\pi,0)\to(\pi,\pi)\to(2\pi,\pi)\to(2\pi,2\pi),\notag\\
+ R &: (0,0)\to(2\pi,0)\to(2\pi,2\pi).
+ \label{eq:paths}
+\end{align}
+
+\begin{center}
+\begin{tikzpicture}[x=.80cm,y=.80cm,>=Stealth,font=\small]
+\foreach \shift/\title in {0/{$C$: crossing},6.1/{$R$: reference},12.2/{$C-R$: residual}} {
+ \begin{scope}[xshift=\shift cm]
+ \draw[gray!45] (0,0) rectangle (2.7,2.7);
+ \draw[gray!20] (1.35,0)--(1.35,2.7) (0,1.35)--(2.7,1.35);
+ \node[above] at (1.35,2.85) {\title};
+ \node[below] at (0,0) {$0$};\node[below] at (1.35,0) {$\pi$};\node[below] at (2.7,0) {$2\pi$};
+ \node[right] at (2.9,0) {$\alpha$};
+ \node[left] at (0,1.35) {$\pi$};\node[left] at (0,2.7) {$2\pi$};
+ \node[above left] at (0,2.85) {$\beta$};
+ \end{scope}}
+\draw[blue,line width=1.5pt,->] (0,0)--(.85,0);
+\draw[blue,line width=1.5pt] (.85,0)--(1.35,0);
+\draw[blue,line width=1.5pt,->] (1.35,0)--(1.35,1.35);
+\draw[blue,line width=1.5pt,->] (1.35,1.35)--(2.7,1.35);
+\draw[blue,line width=1.5pt,->] (2.7,1.35)--(2.7,2.7);
+\begin{scope}[xshift=6.1cm]
+\draw[orange,line width=1.5pt,->] (0,0)--(2.7,0);
+\draw[orange,line width=1.5pt,->] (2.7,0)--(2.7,2.7);
+\end{scope}
+\begin{scope}[xshift=12.2cm]
+\fill[teal!10] (1.35,0) rectangle (2.7,1.35);
+\draw[teal,line width=1.4pt,->] (1.35,0)--(1.35,1.35);
+\draw[teal,line width=1.4pt,->] (1.35,1.35)--(2.7,1.35);
+\draw[teal,line width=1.4pt,->] (2.7,1.35)--(2.7,0);
+\draw[teal,line width=1.4pt,->] (2.7,0)--(1.35,0);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+{\small\textbf{Figure 1.} Cancellation of common parameter-space legs. Coordinates $0$ and $2\pi$ are periodically identified. The residual is clockwise. The shading indicates its geometry only: the proof does \emph{not} assume a gap in the shaded interior.}
+
+For a directed bond $b:r\to r'$, use
+\begin{equation}
+ \alpha_b=A_x(b)\alpha+A_y(b)\beta,\qquad
+ h_b\mapsto\e^{i\alpha_b}h_b,\qquad D_b\mapsto\cos\alpha_b\,D_b.
+ \label{eq:bondrule}
+\end{equation}
+The integer bond fields change by $A_a\mapsto A_a+\dd\chi_a$, with
+$\dd\chi_a(b)=\chi_a(r)-\chi_a(r')$. The integer site fields $\chi_a$ have fixed microscopic support and bounded magnitude as $L$ grows. Onsite terms are parity even and unchanged by the cut prescription.
+
+\newpage
+\heading{2. Conditional stability theorem}
+Assume a fixed finite number of orbitals per site, uniformly bounded finite-range BdG couplings and parameter derivatives, and a fixed number of microscopic bends. Assume that each endpoint-aligned homotopy described below has a uniform quasiparticle gap
+\begin{equation}
+ \dist\bigl(0,\spec\HH_{L,s}(\alpha,\beta)\bigr)\ge g>0
+ \label{eq:gap}
+\end{equation}
+on its relevant protocol legs, for all $L$ sufficiently large and all $s\in[0,1]$. The associated ground-state line is then well defined. No scalar-phase conclusion is asserted for parity-obstructed paths.
+
+\begin{claimbox}
+\textbf{Theorem (fixed local bends).} Under these hypotheses, with each inactive parity seam movable a distance $cL-O(1)$ from the bend,
+\begin{equation}
+ \left|Z_L^{\rm bent}-Z_L^{\rm straight}\right|
+ \le C L^p\e^{-\mu L},\qquad \mu>0,
+ \label{eq:theorem}
+\end{equation}
+for constants independent of $L$. If $Z_L^{\rm straight}\to Z_*$, the bent family has the same limit. The theorem controls the \emph{difference} of the two families; it does not by itself establish or evaluate the straight-cut limit.
+\end{claimbox}
+
+\textbf{Step 1: align one bend.} Change only the $x$-cut; keep the other cut fixed. Write $H_0,H_1$ for the Hamiltonians before and after the change and define
+\begin{equation}
+ Q_x=\sum_r\chi_x(r)n_r,\qquad U_x(\alpha)=\e^{i\alpha Q_x},\qquad
+ \widetilde H_1=U_x^\dagger H_1U_x.
+ \label{eq:align}
+\end{equation}
+The number $n_r$ includes all orbitals. The bond prescription gives, for every integer $n$ and every $\beta$,
+\begin{equation}
+ H_1(n\pi,\beta)=U_x(n\pi)H_0(n\pi,\beta)U_x(n\pi)^\dagger,
+ \qquad \widetilde H_1(n\pi,\beta)=H_0(n\pi,\beta).
+ \label{eq:endpoints}
+\end{equation}
+For hopping this is the factor $\e^{in\pi(\chi_r-\chi_{r'})}$. For pairing use
+$\cos(u+n\pi k)=(-1)^{nk}\cos u$ and
+$(-1)^{n(\chi_r+\chi_{r'})}=(-1)^{n(\chi_r-\chi_{r'})}$.
+
+The difference $\widetilde H_1-H_0$ has support in a fixed neighborhood $D_x$ of the bend. An explicit homotopy is
+\begin{equation}
+ H_s=H_0+s(\widetilde H_1-H_0).
+ \label{eq:homotopy}
+\end{equation}
+Its gap is an assumption to check. It fixes the Hamiltonian on all vertical protocol legs. A different local homotopy is admissible if it preserves this endpoint matching and the inactive-seam gauge covariance used below. A naive unaligned linear interpolation need not have these properties.
+
+\textbf{Step 2: reduce the variation to a matched response.} Let
+$F_{s\alpha}=\partial_s A_\alpha-\partial_\alpha A_s$ for $H_s$. Variation of a closed-loop Berry phase gives $\partial_s\gamma=\oint F_{st}\,\dd t$. The fixed vertical legs contribute zero; the first horizontal legs cancel. Thus
+\begin{equation}
+ \widetilde\Gamma_1-\Gamma_0
+ =\int_0^1\!\dd s\int_\pi^{2\pi}\!\dd\alpha\,
+ \bigl[F_{s\alpha}(\alpha,\pi)-F_{s\alpha}(\alpha,0)\bigr].
+ \label{eq:curvaturevariation}
+\end{equation}
+These equalities use continuous lifts along the homotopy; the theorem itself is formulated in $U(1)$ and requires no branch choice. One must still undo $U_x$, which is a parameter-dependent physical unitary, not merely a scalar wavefunction gauge.
+
+\newpage
+\heading{3. The cancellation identity and the distant seam}
+Since $\ket{\Psi_1}=U_x\ket{\widetilde\Psi_1}$,
+\begin{equation}
+ A_\alpha[H_1]=A_\alpha[\widetilde H_1]-q(\alpha,\beta),\qquad
+ q=\langle Q_x\rangle_{\widetilde H_1}.
+\end{equation}
+There is no unitary contribution along a vertical leg, and $U_x(0)=U_x(2\pi)=1$. The exact identity is therefore
+\begin{equation}
+\boxed{\begin{aligned}
+ \Gamma_1-\Gamma_0={}&\int_0^1\!\dd s\int_\pi^{2\pi}\!\dd\alpha\,
+ [F_{s\alpha}(\alpha,\pi)-F_{s\alpha}(\alpha,0)]\\
+ &-\int_\pi^{2\pi}\!\dd\alpha\,[q(\alpha,\pi)-q(\alpha,0)]
+ \quad(\bmod 2\pi).
+\end{aligned}}
+\label{eq:key}
+\end{equation}
+This includes the endpoint sewing correctly. Subtraction removes a \emph{matched} local response; it does not remove every possible local geometric contribution.
+
+\textbf{Step 3: relocate the inactive seam.} At $\beta=\pi$, the $y$-twist is an exact parity seam. A static onsite sign transformation $G$ moves it away from $D_x$. This is a comparison of unitarily equivalent Hamiltonians, not an adiabatic movement requiring a new gap assumption. The same $G$ works for every $s,\alpha$, and $[G,Q_x]=0$. After this transformation, the two transverse sectors and their relevant derivatives agree in a neighborhood of $D_x$ of radius $d_L\ge cL-O(1)$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=.85cm,y=.85cm]
+\draw[gray!70] (0,0) rectangle (7,4.2);
+\fill[blue!4] (3.25,0) rectangle (3.75,4.2);
+\draw[blue,line width=1.6pt] (3.5,0)--(3.5,4.2);
+\draw[orange!60,dashed,line width=1.2pt] (0,1.15)--(7,1.15);
+\draw[orange,line width=1.6pt] (0,3.6)--(7,3.6);
+\fill[teal!15] (3.5,1.15) circle (.48);
+\draw[teal,line width=1pt] (3.5,1.15) circle (.48);
+\node[teal!60!black] at (3.5,1.15) {$D_x$};
+\draw[<->,ink] (4.45,1.68)--(4.45,3.5);
+\node[right,ink] at (4.45,2.5) {$d_L\sim L$};
+\node[above,blue] at (3.5,4.25) {active $x$-seam};
+\node[right,orange] at (7.2,3.6) {relocated inactive $\pi$-seam};
+\node[right,orange!80!black] at (7.2,1.15) {original representative};
+\node[below,gray!80!black] at (3.5,-.15) {opposite edges identified};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} Real-space comparison in an unfolded torus chart. The local bend insertion is fixed. A parameter-independent parity gauge transformation relocates the transverse seam. The relevant distance is the shortest torus distance; the seam is chosen so that this distance is proportional to $L$.}
+
+\textbf{Step 4: bound the local response.} For a fixed Nambu basis, set
+$P=\mathbf1_{(-\infty,0)}(\HH)$ and $R(z)=(z-\HH)^{-1}$. A common contour $\mathcal C$ encloses the negative spectrum and stays a positive distance from both spectra. Uniform boundedness and the gap allow its length and distance to be chosen independently of $L$:
+\begin{align}
+ P&=\frac{1}{2\pi i}\oint_{\mathcal C}R(z)\,\dd z,
+ &\partial_aP&=\frac{1}{2\pi i}\oint_{\mathcal C}R(z)(\partial_a\HH)R(z)\,\dd z,\label{eq:resolvent}\\
+ F_{s\alpha}&=\frac{i}{2}\Tr P[\partial_sP,\partial_\alpha P].&&\label{eq:bdgcurvature}
+\end{align}
+The factor $1/2$ in the last equation removes Nambu doubling. These are curvature identities; no global square-root choice for Gaussian overlaps is needed.
+
+\newpage
+\heading{4. Why the error is exponential}
+Finite range, bounded matrix elements and the uniform spectral gap give a Combes--Thomas bound on the common contour [3]:
+\begin{equation}
+ \|R(z)_{rr'}\|\le C_0\e^{-\mu_0 d(r,r')},\qquad C_0,\mu_0>0
+ \quad\text{independent of }L,s,\alpha.
+ \label{eq:ct}
+\end{equation}
+Inserting \eqref{eq:resolvent} into \eqref{eq:bdgcurvature} expresses the curvature as traces of products of resolvents and two derivative insertions. Every term contains $V=\partial_s\HH$, supported at $D_x$. The other insertion, $W=\partial_\alpha\HH$, is supported along the active cut.
+
+After moving the inactive seam, compare the sectors with
+\begin{equation}
+ R_\pi(z)-R_0(z)=R_\pi(z)(\HH_\pi-\HH_0)R_0(z).
+ \label{eq:resid}
+\end{equation}
+Telescope each product in the difference of curvatures. The local insertion $V$ is identical in the two sectors. Every surviving term contains an additional insertion on the distant seam: either $\HH_\pi-\HH_0$ from \eqref{eq:resid}, or the difference of the $W$ insertions. Each trace is a closed chain of matrix elements joining these regions. The sum of the distances along that chain is at least $d_L$. Equation \eqref{eq:ct} supplies an exponential factor; the finite number of spatial sums supplies at most a power of $L$. Consequently,
+\begin{equation}
+ |F_{s\alpha}(\alpha,\pi)-F_{s\alpha}(\alpha,0)|
+ +|q(\alpha,\pi)-q(\alpha,0)|
+ \le C L^p\e^{-\mu d_L}.
+ \label{eq:localbound}
+\end{equation}
+For $q$, use that a fixed-support quadratic observable is a linear functional of the local covariance matrix, and apply \eqref{eq:resolvent} and \eqref{eq:resid}. The integration domain in \eqref{eq:key} has fixed area, which proves the bound for one bend.
+
+For the $y$-bend, align with $U_y(\beta)=\e^{i\beta Q_y}$. The horizontal legs now stay fixed. The unmatched curvature integral is
+\begin{equation}
+ \int_0^1\!\dd s\int_0^\pi\!\dd\beta\,
+ [F_{s\beta}(\pi,\beta)-F_{s\beta}(0,\beta)],
+\end{equation}
+with the analogous $Q_y$ term. Relocate the inactive $x$-seam and repeat the bound. Adding the two estimates proves \eqref{eq:theorem}.\hfill$\square$
+
+\textbf{Meaning of the scale.} The decay length is a bound determined by the gap, hopping strengths, range and geometry, not a universal number or necessarily the best fitted correlation length. Polynomial prefactors can be absorbed into a weaker exponential: for any $0<\mu'<\mu$, $L^p\e^{-\mu L}\le C_{\mu'}\e^{-\mu'L}$. As the uniform gap becomes small, the bound deteriorates. Gapless quadratic systems are not covered. Neither an exponential fit nor a gap at a finite list of sizes proves the uniform hypothesis.
+
+\textbf{What changes with interactions.} The exact cancellation identity survives if the interacting interpolation has the required parity covariance. The one-particle projector proof does not. Exact quasi-adiabatic spectral flow has standard superpolynomial, often almost-exponential, locality bounds [4,5]. To compare the transverse sectors one must additionally establish local ground-state indistinguishability, with a quantitative rate, or supply another justified sector-comparison argument. Clustering inside each state alone is insufficient. The resulting bound depends on both ingredients.
+
+This is a limitation of that proof route, not a prohibition on exponential bounds in interacting systems. Gaussian-filter methods explicitly trade spectral exactness for controlled errors and can prove exponential locality statements in interacting settings [6]. This note does not claim that those results already prove the present seam theorem. Thus the correct statement is: \emph{the exponential estimate established here uses quadratic structure; exponential behavior itself does not diagnose quadraticity.}
+
+\newpage
+\heading{5. A local geometric phase that subtraction does not remove}
+Consider an auxiliary two-level system at one fixed site, decoupled from the bulk:
+\begin{equation}
+ h_{\rm anc}(\alpha,\beta)=-B\,\mathbf n(\alpha,\beta)\cdot\boldsymbol\sigma,
+ \qquad B>0,\quad |\mathbf n|=1.
+ \label{eq:anc}
+\end{equation}
+Its ground state is aligned with $\mathbf n$, and its gap is $2B$ for every parameter. Construct $\mathbf n$ so that it stays at the north pole along $R$ and at all flux-sector endpoints, but makes a loop along the unmatched horizontal leg of $C$.
+
+Here is an explicit smooth, $2\pi$-periodic construction. Let $S(t)$ be a smooth step, zero for $t\le0$, one for $t\ge1$, and
+\begin{equation}
+ S(t)=\frac{\e^{-1/t}}{\e^{-1/t}+\e^{-1/(1-t)}}\quad (0<t<1).
+\end{equation}
+With $u=(\alpha-\pi)/\pi$, define
+\begin{align}
+ f(\alpha)&=S(3u)S(3(1-u)),&
+ \varphi(\alpha)&=2\pi S(3u-1),\notag\\
+ \vartheta(\alpha,\beta)&=\vartheta_0 f(\alpha)\frac{1-\cos\beta}{2},&
+ \mathbf n&=(\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta).
+ \label{eq:explicitanc}
+\end{align}
+Define these on $0\le\alpha,\beta\le2\pi$ and extend $\mathbf n$ periodically. It is smooth at the identified edges because $f$ and its derivatives vanish there. Take $0\le\vartheta_0<\pi$.
+
+Along $C$, the ancilla descends a meridian to polar angle $\vartheta_0$, winds once around the latitude, and returns along the same meridian. The winding occurs only where $f=1$. Along $R$, $\vartheta=0$ throughout. For the smooth ground-state gauge
+\begin{equation}
+ \ket{+\mathbf n}=\begin{pmatrix}\cos(\vartheta/2)\\ \e^{i\varphi}\sin(\vartheta/2)\end{pmatrix},
+ \qquad A_{\rm anc}=-\frac{1-\cos\vartheta}{2}\,\dd\varphi,
+\end{equation}
+we obtain exactly
+\begin{equation}
+ \boxed{\delta\Gamma=\gamma_C^{\rm anc}-\gamma_R^{\rm anc}
+ =-\pi(1-\cos\vartheta_0).}
+ \label{eq:counterphase}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}[xshift=.2cm]
+\draw[gray!65] (0,0) circle (1.35);
+\draw[gray!35,dashed] (0,0) ellipse (1.35 and .32);
+\fill[teal!10] (0,.65) ellipse (1.17 and .28);
+\draw[teal,line width=1.3pt] (0,.65) ellipse (1.17 and .28);
+\draw[teal,line width=1.3pt,->] (.85,.46)--(.48,.40);
+\draw[blue,line width=1.1pt,->] (0,1.35) to[out=-65,in=110] (1.0,.79);
+\draw[blue,line width=1.1pt,->] (1.12,.87) to[out=110,in=-35] (.10,1.33);
+\fill[ink] (0,1.35) circle (.035);
+\node[above] at (0,1.4) {north pole: $R$ stays here};
+\node[below] at (0,-1.55) {$C$: solid angle $\Omega=2\pi(1-\cos\vartheta_0)$};
+\end{scope}
+\begin{scope}[xshift=5.1cm,yshift=1.2cm,x=4cm,y=1.2cm]
+\draw[->,gray!75] (0,-2.2)--(0,.18) node[above] {$\delta\Gamma/\pi$};
+\draw[->,gray!75] (0,0)--(1.12,0) node[right] {$\vartheta_0/\pi$};
+\draw[gray!20] (0,-1)--(1,-1) (0,-2)--(1,-2);
+\draw[teal,line width=1.5pt,domain=0:1,samples=100] plot (\x,{-1+cos(180*\x)});
+\foreach \x/\lab in {.333333/{1/3},.666667/{2/3},1/{1}}{\draw (\x,.04)--(\x,-.04);\node[above] at (\x,.05) {$\lab$};}
+\node[left] at (0,0) {$0$};\node[left] at (0,-1) {$-1$};\node[left] at (0,-2) {$-2$};
+\fill[orange] (.333333,-.5) circle (.018cm);
+\node[right,orange!80!black] at (.35,-.5) {$\vartheta_0=\pi/3:\ -\pi/2$};
+\node at (.6,-2.5) {same curve for every $L$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 3.} A local ancilla supplies a continuously tunable geometric phase. The left panel is a schematic Bloch sphere. The right panel shows the continuous phase lift in \eqref{eq:counterphase}; the observable holonomy is understood modulo $2\pi$. No size extrapolation removes this contribution.}
+
+\newpage
+\heading{6. The counterexample is also quadratic and parity preserving}
+The auxiliary spin need not introduce a new kind of microscopic degree of freedom. Put two fermion modes $a,b$ at one site and define
+\begin{equation}
+ \tau_x=a^\dagger b^\dagger+ba,\qquad
+ \tau_y=i(a^\dagger b^\dagger-ba),\qquad
+ \tau_z=1-a^\dagger a-b^\dagger b.
+\end{equation}
+In the even sector $\{\ket{0},a^\dagger b^\dagger\ket{0}\}$ these are Pauli matrices; they vanish on the two odd states. The quadratic Hamiltonian
+\begin{equation}
+ H_{\rm anc}=-B\,\mathbf n(\alpha,\beta)\cdot\boldsymbol\tau
+ \label{eq:fermionanc}
+\end{equation}
+has spectrum $\{-B,0,0,+B\}$. Its unique ground state is even and its full Fock-space gap is $B$, independent of $\alpha,\beta,\vartheta_0$. Its Berry phase is precisely \eqref{eq:counterphase}.
+
+For a decoupled product with any bulk family, Berry connections add, so
+\begin{equation}
+ Z_L^{\rm new}=Z_L^{\rm bulk}\,\e^{-i\pi(1-\cos\vartheta_0)}.
+ \label{eq:product}
+\end{equation}
+The local addition does not change the thermodynamic bulk phase or its anyon data. Decreasing $\vartheta_0$ continuously to zero removes it without closing any gap. At all the prescribed flux-sector endpoints, the ancilla Hamiltonian is the same. Nevertheless, its phase shift is continuous and survives at every size. Even exponential convergence of $Z_L^{\rm bulk}$ would leave exponential convergence to a \emph{shifted}, nonuniversal limit.
+
+\begin{claimbox}
+\textbf{What this disproves.} Locality, a uniform gap, fixed flux-sector endpoints, equal total twist advances, and reference subtraction do not by themselves fix a topological invariant. An $O(1)$ local region can generate an $O(1)$ Berry phase. Comparing the number of modified bonds ($O(L)$) with the number of bulk sites ($O(L^2)$) cannot establish cancellation.
+\end{claimbox}
+
+\textbf{Why this does not contradict the theorem.} Equation \eqref{eq:explicitanc} allows a local parameter to depend on both twists. Near the ancilla, the protocols at $\beta=\pi$ and $\beta=0$ have different local motion. This difference cannot be moved to a distant seam by an onsite parity sign: the same-site pair $a^\dagger b^\dagger$ is invariant under flipping both fermion signs. The construction thus violates the transverse-seam covariance of \eqref{eq:bondrule}. It is an allowed counterexample to an \emph{unrestricted} interpolation claim, not to the restricted fixed-bend theorem.
+
+\textbf{Subtraction cancels only matched contributions.} If a scalar geometric contribution is a one-form
+$A_{\rm loc}=a(\alpha)\dd\alpha+b(\beta)\dd\beta$, both protocols integrate it equally. If instead $a$ depends on $\beta$, or $b$ on $\alpha$, temporal interleaving can leave a residual. In the ancilla example this residual is the integral of a perfectly local, nonquantized Berry curvature over the residual parameter-space rectangle. Its local state is gapped on that whole rectangle, so ordinary Stokes' theorem applies there. The theorem for cut bends succeeds because the two transverse responses are gauge-related near the local insertion and can differ only through a distant boundary condition.
+
+\textbf{Scope of the example.} With a fixed $\vartheta_0$, this example disproves universality, not existence of a limit. It does not require couplings to depend on $L$. Arbitrarily alternating $\vartheta_0$ with $L$ could also destroy convergence, but that would change the local family with system size and would not address the intended fixed-family thermodynamic question.
+
+\newpage
+\heading{7. What is needed to identify topology}
+A useful hierarchy is:
+\begin{enumerate}
+\item \textbf{Convergence:} $Z_L$ has a limit for a specified sequence of local Hamiltonians and protocols.
+\item \textbf{Restricted stability:} fixed cut bends satisfying the theorem do not change that limit.
+\item \textbf{Topological identification:} the limiting microscopic transports implement specified defect Wilson loops, with species, orientation and local dressing fixed.
+\end{enumerate}
+Neither the first nor the second statement alone proves the third. Even a discrete value in a symmetry-constrained protocol needs a branch determination; numerical convergence to such a value is not itself an operator identification.
+
+Suppose, on the relevant sector space, the limiting transports are Wilson loops of the same Abelian defect species and satisfy
+\begin{equation}
+ XY=M_{vv}YX.
+\end{equation}
+Then, with chronological protocols $C=XYXY$ and $R=XXYY$ and rightmost-first operator action,
+\begin{equation}
+ U_C=YXYX=M_{vv}Y^2X^2=M_{vv}U_R.
+\end{equation}
+It follows that $Z_*=M_{vv}$. One does not assume $X^2=Y^2=1$. But substituting a common $X,Y$ for all microscopic legs is precisely the step that requires justification; their local geometric dressing must match. Operational definitions of anyon data address this matching issue [7].
+
+For the species and orientation used in [2], the sixteen-fold data at $\nu_M=2$ give $v\times v=\psi$, $\vartheta_v=\e^{i\pi/4}$ and
+\begin{equation}
+ M_{vv}=\frac{\vartheta_\psi}{\vartheta_v^2}=i,
+ \qquad \Theta_*=-\frac{\pi}{2}\pmod{2\pi}.
+\end{equation}
+This is full-braid monodromy [8]. Reversing orientation or changing one defect species can change the answer. The local counterexample can imitate this numerical phase, so its value alone is insufficient evidence of the identification.
+
+\textbf{Remaining tasks for the supplied model.} Establish a lower bound on the gap of the endpoint-aligned homotopies, not just the bulk or original paths; establish the straight-cut branch and its size consistency independently; and, for a braiding claim, construct or justify the continuation to the chosen defect-loop transports. No such gap certification or Wilson-loop construction is supplied by this note. The explicit auxiliary example was checked against discretized overlaps and its full four-state spectrum; those checks supplement its analytic derivation, not the theorem's assumptions.
+
+\vspace{4pt}
+{\bfseries\color{ink}References and source documents}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=3pt]
+\small
+\item L. Zhang et al., \emph{Microscopic vortex braiding from many-body Berry phases}, supplied manuscript, dated 7 December 2026, \texttt{SET\_Transition\_2DJWT.pdf}, Sec. II.B and App. A.
+\item \emph{Extracting parity-defect monodromy by reference subtraction}, supplied note, dated 4 December 2026, \nolinkurl{defect_braiding_from_reference_subtraction_Shangqiang.pdf}, pp. 1--3 and 5--7.
+\item M. Benzi, P. Boito and N. Razouk, \emph{Decay properties of spectral projectors with applications to electronic structure}, SIAM Rev. \textbf{55}, 3--64 (2013). \href{https://arxiv.org/abs/1203.3953}{arXiv:1203.3953}.
+\item S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims, \emph{Automorphic equivalence within gapped phases of quantum lattice systems}, Commun. Math. Phys. \textbf{309}, 835--871 (2012). \href{https://arxiv.org/abs/1102.0842}{arXiv:1102.0842}.
+\item B. Nachtergaele, R. Sims and A. Young, \emph{Lieb--Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems} (2018). \href{https://arxiv.org/abs/1705.08553}{arXiv:1705.08553}.
+\item S. Bachmann, Z. Du, M. Fraas and T. Wessel, \emph{Gaussian filters in quantum lattice systems: Applications to spectral flow, local perturbations, clustering, and the quantum Hall effect} (2025). \href{https://arxiv.org/abs/2508.15913}{arXiv:2508.15913}.
+\item K. Kawagoe and M. Levin, \emph{Microscopic definitions of anyon data}, Phys. Rev. B \textbf{101}, 115113 (2020). \href{https://arxiv.org/abs/1910.11353}{arXiv:1910.11353}.
+\item A. Kitaev, \emph{Anyons in an exactly solved model and beyond}, Ann. Phys. \textbf{321}, 2--111 (2006). \href{https://arxiv.org/abs/cond-mat/0506438}{arXiv:cond-mat/0506438}.
+\end{enumerate}
+\end{document}

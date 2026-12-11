@@ -1,0 +1,79 @@
+% Replacement for the page-3 section. Retain the existing Fig. 1 artwork
+% and its figure label. The suggested caption below goes in that figure.
+% Restore the manuscript's citation keys for the sixteen-fold way,
+% fermion-parity gauging, and the discretized Berry phase.
+%
+% \caption{Vortex braiding on a torus and its fermionic counterpart.
+% In the parity-gauged theory, vortex loops around the two intersecting
+% cycles obey the algebra in Eq.~\eqref{eq:vortex-loop-algebra}.
+% Each winding switches the fermionic boundary condition along the
+% intersecting cycle. The four sectors can thus be visited in a closed
+% sequence of boundary deformations, whose Berry phase we compute
+% from overlaps of neighboring many-body states.}
+
+\emph{Parity-defect monodromy from boundary twists.}\textemdash
+How can one extract a vortex braiding phase from fermionic ground states
+on a torus? Consider an invertible fermionic phase with even Majorana
+Chern number $\nu_M$. Gauging fermion parity turns its $\pi$ vortices
+into Abelian anyons. Let $W_a(C_1)$ and $W_b(C_2)$ transport vortices
+of types $a$ and $b$ around the two oriented cycles of the torus
+(Fig.~1). Since the cycles intersect once, exchanging the order of the
+two loop operations gives the phase acquired when one vortex winds once around the other. This full-braid
+phase is the monodromy of the fermion-parity defects. With the
+orientation fixed by the following operator ordering, their algebra
+in the ground-state subspace reads
+\begin{equation}
+  W_a(C_1)W_b(C_2)W_a^{-1}(C_1)W_b^{-1}(C_2)
+  = e^{i\theta_{ab}}\,\mathbb{1}.
+  \label{eq:vortex-loop-algebra}
+\end{equation}
+
+The effect of a vortex loop has a simple signature in the original
+fermionic system. Create a vortex pair, wind one vortex around $C_1$,
+and annihilate the pair. This leaves a closed branch cut along $C_1$.
+A fermion traveling around $C_2$ crosses the cut once and acquires a
+minus sign, switching its boundary condition from periodic to
+antiperiodic or vice versa. Winding a vortex around $C_2$ switches
+the other boundary condition. In this way the four ground-state sectors
+of the gauged theory correspond to the four choices of fermionic
+boundary conditions on the torus.
+
+This correspondence suggests a microscopic probe of the loop algebra.
+Let $X$ and $Y$ denote local deformations along the two cuts that
+advance the corresponding twists $\Phi_x$ and $\Phi_y$ by $\pi$.
+Applying them in the temporal order $XYXY$ visits all four boundary
+sectors and returns the Hamiltonian to its starting point. Only the
+integer-$\pi$ twists label fermion-parity flux sectors. Intermediate
+twists specify how the Hamiltonian interpolates between them, a
+construction that also applies in the presence of pairing.
+For a gapped cycle $\Gamma$ with normalized, nondegenerate ground
+states $|\Psi_j\rangle$ at successive points and
+$|\Psi_N\rangle=|\Psi_0\rangle$, we evaluate its Berry phase from
+\begin{equation}
+  \theta_{\Gamma}
+  = -\arg\!\prod_{j=0}^{N-1}
+      \langle\Psi_j|\Psi_{j+1}\rangle
+      \pmod{2\pi}.
+  \label{eq:twist-cycle-berry}
+\end{equation}
+The same overlap formula applies to a normalized family of
+Gutzwiller-projected variational states.
+
+The sector sequence alone leaves room for a geometric phase that
+depends on the interpolation. We use two protocols to extract the
+vortex contribution. In the first, we choose a cycle $\Gamma_*$ whose
+segments are related by the antiunitary symmetries $\Theta_x$ and
+$\Theta_y$. These relations quantize $\theta_{\Gamma_*}$ in units of
+$\pi/2$ already at finite size, allowing direct comparison with
+$\theta_{ab}$ for $\nu_M=0$ and $2$. In the second, we compare the
+crossing cycle $C=XYXY$ with a reference cycle $R=XXYY$, where the
+letters again denote operations in temporal order. Both cycles apply
+the same local deformations twice along each cut. The crossing cycle
+interleaves the cuts. The reference cycle completes the two steps on
+one cut before beginning the other. In the ideal loop algebra, changing
+this ordering exchanges two adjacent vortex-loop operations and hence
+introduces one monodromy factor. This motivates measuring the relative
+Berry phase $\theta_{\rm rel}=\theta_C-\theta_R\pmod{2\pi}$.
+For the microscopic cycles studied below, we find that this difference
+approaches the oriented full-braid phase with increasing system size,
+even when the individual phases depend on the interpolation.

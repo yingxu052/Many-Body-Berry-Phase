@@ -1,0 +1,42 @@
+{
+  "status": "success",
+  "data": {
+    "pdf": "/Users/xuzheying/Library/CloudStorage/OneDrive-HKUST/Work Documents/AI Projects/Many body Berry phase/references/subsection_qa.pdf",
+    "outputDir": "/Users/xuzheying/Library/CloudStorage/OneDrive-HKUST/Work Documents/AI Projects/Many body Berry phase/references/subsection_qa_render",
+    "pageCount": 2,
+    "contactSheet": "/Users/xuzheying/Library/CloudStorage/OneDrive-HKUST/Work Documents/AI Projects/Many body Berry phase/references/subsection_qa_render/contact-sheet.png",
+    "pages": [
+      {
+        "page": 1,
+        "image": "/Users/xuzheying/Library/CloudStorage/OneDrive-HKUST/Work Documents/AI Projects/Many body Berry phase/references/subsection_qa_render/page-001.png",
+        "inkRatio": 0.09161393345216874,
+        "contentBoundingBox": [
+          119,
+          123,
+          900,
+          1250
+        ],
+        "contentWidthRatio": 0.765686274509804,
+        "contentHeightRatio": 0.8537878787878788,
+        "contentAreaRatio": 0.653733660130719,
+        "warnings": []
+      },
+      {
+        "page": 2,
+        "image": "/Users/xuzheying/Library/CloudStorage/OneDrive-HKUST/Work Documents/AI Projects/Many body Berry phase/references/subsection_qa_render/page-002.png",
+        "inkRatio": 0.11413398692810457,
+        "contentBoundingBox": [
+          119,
+          125,
+          900,
+          1250
+        ],
+        "contentWidthRatio": 0.765686274509804,
+        "contentHeightRatio": 0.8522727272727273,
+        "contentAreaRatio": 0.6525735294117647,
+        "warnings": []
+      }
+    ],
+    "warnings": []
+  }
+}

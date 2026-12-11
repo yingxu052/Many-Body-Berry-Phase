@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{microtype,graphicx,booktabs,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,citecolor=teal!65!black]{hyperref}
+\definecolor{ink}{HTML}{18324B}
+\definecolor{blue}{HTML}{246DA0}
+\definecolor{orange}{HTML}{C77429}
+\definecolor{teal}{HTML}{167D86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Parity seams and reference subtraction}
+\fancyhead[R]{\small\sffamily Technical note}
+\fancyfoot[L]{\small\sffamily 9 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newtcolorbox{claimbox}{colback=blue!5,colframe=blue!50,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\hypersetup{pdftitle={Review of the reference-subtraction locality lemma}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Review of the reference-subtraction locality lemma\par}
+\smallskip{\large Corrections to the hypotheses and proof\par}
+\medskip
+\textit{Text reviewed: A locality lemma for reference-subtracted Berry curvature, pp.~1--5. Page and step references below refer to that document.}
+\begin{claimbox}
+The quantization result survives. The main correction is to the application of A3: an onsite sign change applied to both sectors cannot move the support of their difference. Independent sector gauges repair the argument. The useful insight to retain is linearity in the local insertion: it permits a different comparison gauge for every summand.
+\end{claimbox}
+\heading{1. A3 and Step 2, p.~2: which sector is transformed?}
+For a common onsite parity gauge $G$, a difference on bond $ij$ transforms as
+\[
+ [G(H^\pi-H^0)G^\dagger]_{ij}=g_i g_j(H^\pi-H^0)_{ij},\qquad g_i,g_j=\pm1 .
+\]
+Multiplication by a sign preserves its support. In particular, if the old seam intersects the chosen insertion, a common conjugation leaves a difference on that seam. In the physical argument one keeps $H^0$ fixed and replaces $H^\pi$ by $G_bH^\pi G_b^\dagger$. Each sector contributes its own scalar trace, invariant under its own control-independent gauge. This proves the legitimacy of the comparison even though $G_b$ depends on the insertion index $b$.
+\heading{2. A3 and Steps 2--3, pp.~2--3: allow a distant derivative difference}
+The draft assumes that the active derivatives $W^\pi$ and $W^0$ agree globally after relocation. On a bond where an active derivative meets the relocated seam, its sign can differ. Require equality of the fixed insertion $\widetilde V_b^\pi=V_b^0$ and require both $\Delta H=\widetilde H^\pi-H^0$ and $\Delta W=\widetilde W^\pi-W^0$ to be supported a distance $cL-O(1)$ from $b$. State that all matrices remain uniformly finite range in these gauges. Telescoping the curvature traces now yields two types of distant insertions: $\Delta H$ from a resolvent difference and $\Delta W$ from a derivative difference. Either one suffices.
+\heading{3. Step 4, p.~3: count the hops of finite-range insertions}
+A cyclic trace travels from $S_b$ to the distant seam and back. If $r$ finite-range insertions each move an index by up to $R_0$, and $\ell_j$ are the distances on resolvent edges alone, then $\sum_j\ell_j\geq 2\,\mathrm{dist}(S_b,I_b)-rR_0$. The correction changes only the constant in the estimate. A direct polynomial count of all index tuples suffices: the word has bounded length and the volume has $O(L^2)$ sites. This avoids a separate convolution lemma.
+\heading{4. Sections 4--6, pp.~4--5: specify the surface and scope}
+The variation formula follows by applying Stokes' theorem on the homotopy cylinders swept by $C$ and $R$. It uses gaps on the legs throughout the homotopy. The rectangle in the twist plane enters at $s=0$ when evaluating the charge-conserving phase. State movable-seam matching as a sufficient hypothesis. Failure of matching permits a geometric contribution; additional symmetries can still enforce quantization. The signs $0,+\pi/2$ are consistent with clockwise traversal and the physical Berry connection.
+\end{document}

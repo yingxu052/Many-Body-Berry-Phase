@@ -1,0 +1,238 @@
+
+--- PAGE 1 ---
+Extracting parity-defect monodromy by reference subtraction
+2026-12-04
+A microscopic Berry cycle generally contains both statistical and local geometric contributions. Com-
+paring two protocols that use the same spatial cuts in different temporal orders can isolate a universal
+relative phase. For the free-fermion model studied here, finite-size scaling through 50 × 50 supports
+cancellation of the geometric contributions. Identifying the resulting relative holonomy with defect loop
+transport connects it to full-braid monodromy .
+Model and matched protocols
+We use the two-orbital BdG model of the supplied draft, with 𝑡1 = 𝑡 , Δ𝑝 = Δ , and Δ𝑠 = Δ/2 . The
+numerical implementation follows the Bloch normalization in Eqs. (A1)-(A3). In the plotted window,
+the bulk boundaries are
+𝑚
+𝑡 = −4 ± Δ2𝑡 .
+The regions to the left and right have Majorana Chern numbers 𝜈𝑀 = 0 and 2, respectively. The
+intervening 𝜈𝑀 = 1 region has a parity obstruction along the prescribed ground-state cycles, so no scalar
+adiabatic Berry phase is assigned there.
+Let each 𝑋 or 𝑌 advance the corresponding twist by 𝜋. The crossing and reference protocols are
+𝐶 ∶ (0, 0) → (𝜋, 0) → (𝜋, 𝜋) → (2𝜋, 𝜋) → (2𝜋, 2𝜋),
+𝑅 ∶ (0, 0) → (2𝜋, 0) → (2𝜋, 2𝜋).
+Their chronological operation sequences are 𝐶 = 𝑋𝑌 𝑋𝑌 and 𝑅 = 𝑋𝑋𝑌 𝑌 . The reference changes the
+temporal interleaving while retaining exactly the same spatial cuts.
+The computed phase includes the closing overlap and uses the convention
+𝜃Γ = Arg ∏
+𝑗
+⟨Ψ𝑗 ∣ Ψ 𝑗+1⟩, Θ 𝐿 = Arg exp[𝑖(𝜃𝐶 − 𝜃𝑅)].
+All phases are understood modulo 2𝜋. The usual physical adiabatic Berry phase has the opposite sign:
+𝛾Γ = −𝜃 Γ. Thus its holonomy is 𝑒−𝑖𝜃Γ. This sign conversion must be retained when comparing the
+numerical phases with braid operators. For the implemented orientation, the topological plateau is
+−𝜋/2 in the forward-overlap convention. The draft’s reported +𝜋/2 must therefore be reconciled with
+its overlap and orientation conventions; it is not the same signed numerical value modulo 2𝜋.
+Choosing the spatial cuts and the highlighted bonds
+The spatial cut and the path in twist-parameter space are different objects. We change the spatial bond
+sets, while keeping the 𝐶 and 𝑅 trajectories above unchanged. Figure 1 illustrates the exact bond sets.
+Both spatial cuts remain fixed throughout each cycle; only their twist angles vary.
+1
+
+--- PAGE 2 ---
+Label sites by 𝑟 = (𝑥, 𝑦) with 𝑥, 𝑦 = 0, … , 𝐿 − 1 , and take positive directed nearest-neighbor bonds
+𝑏 ∶ 𝑟 → 𝑟 ′ = 𝑟 + ̂ 𝜇 with periodic coordinates. Two integer bond fields 𝐴𝑥(𝑏) and 𝐴𝑦(𝑏) select which twist
+acts on each bond:
+𝛼𝑏 = 𝐴 𝑥(𝑏)Φ𝑥 + 𝐴𝑦(𝑏)Φ𝑦.
+For the original hopping matrix ℎ(0)𝑏 and pairing matrix 𝐷(0)𝑏 , the interpolation is
+ℎ𝑏(Φ) = 𝑒 𝑖𝛼𝑏ℎ(0)𝑏 , 𝐷 𝑏(Φ) = cos 𝛼𝑏 𝐷(0)𝑏 .
+Reverse bonds are fixed by Hermiticity and pairing antisymmetry. The onsite terms remain unchanged.
+A highlighted blue bond has 𝐴𝑥 ≠ 0 ; an orange bond has 𝐴𝑦 ≠ 0 . Color labels the twist, not the bond
+direction. The physical bonds are crossed by the corresponding cut on the dual lattice.
+Original straight cuts. Choose only the boundary-wrapping bonds:
+𝐴(0)𝑥 (𝑟 → 𝑟 + ̂ 𝜇) = 𝛿 𝜇,𝑥 𝛿𝑥,𝐿−1,
+𝐴(0)𝑦 (𝑟 → 𝑟 + ̂ 𝜇) = 𝛿 𝜇,𝑦 𝛿𝑦,𝐿−1.
+Thus Φ𝑥 modifies the 𝐿 bonds (𝐿 − 1, 𝑦) → (0, 𝑦) , while Φ𝑦 modifies the 𝐿 bonds (𝑥, 𝐿 − 1) → (𝑥, 0) .
+Their dual cuts are the two straight noncontractible circles. In the zero-based coordinates used here, the
+relevant antiunitaries have the form
+Θ𝑥 = ℛ 𝑥𝐾, Θ 𝑦 = (𝑖𝜎 𝑧)ℛ𝑦𝐾,
+where ℛ𝑥 ∶ (𝑥, 𝑦) ↦ (𝐿 − 1 − 𝑥, 𝑦) , ℛ𝑦 ∶ (𝑥, 𝑦) ↦ (𝑥, 𝐿 − 1 − 𝑦) , 𝜎𝑧 acts on the two orbitals, and 𝐾 is
+complex conjugation. These formulas specify the particle-sector action; an antiunitary 𝑈 𝐾 acts in the
+BdG basis as diag (𝑈 , 𝑈∗)𝐾. The coordinates differ from the draft’s reflection convention by a shift of
+origin. Θ𝑥 fixes the horizontal twist legs with Φ𝑦 ∈ 𝜋ℤ ; Θ𝑦 fixes the vertical twist legs with Φ𝑥 ∈ 𝜋ℤ .
+They act successively as Θ𝑥, Θ𝑦, Θ𝑥, Θ𝑦 along 𝐶, and as Θ𝑥, Θ𝑦 on the two full legs of 𝑅.
+Deformed cuts used in the calculations. Define site functions 𝜒𝑥 and 𝜒𝑦 equal to −1 on the
+following sets and zero elsewhere:
+𝑆𝑥 = {(𝐿 − 1, 1), (𝐿 − 1, 2), (𝐿 − 1, 3), (𝐿 − 2, 2)},
+𝑆𝑦 = {(1, 𝐿 − 1), (2, 𝐿 − 1), (3, 𝐿 − 1), (1, 𝐿 − 2)}.
+Move the cuts by the discrete gradients
+𝐴𝑎(𝑏) = 𝐴 (0)𝑎 (𝑏) + 𝜒𝑎(𝑟) − 𝜒𝑎(𝑟′), 𝑎 = 𝑥, 𝑦.
+This is the precise both_jagged geometry used in the phase diagrams and size scaling. The extra seg-
+ments reroute the selected bonds around the indicated clusters of sites. They break the two original
+fixed antiunitary symmetries along the cycle, while preserving the cuts’ winding. This statement con-
+cerns those two explicitly tested symmetries, rather than a classification of every possible antiunitary
+transformation.
+2
+
+--- PAGE 3 ---
+For each twist, the deformed support contains 𝐿 + 4 bonds: 𝐿 + 2 with coeﬀicient +1 and two with
+coeﬀicient −1. The two supports share no physical bond. Their dual cuts nevertheless intersect once.
+The blue cut winds around the transverse 𝑦 cycle and the orange cut around the 𝑥 cycle. At the four
+leg midpoints of 𝐶, the maximum matrix-entry residual of the corresponding straight-cut antiunitary
+changes from below 5 × 10 −16𝑡 to (√2, 2, 2, √2)𝑡 for the deformed geometry at 𝐿 = 6 , 𝑚/𝑡 = −2 ,
+Δ/𝑡 = 0.25 .
+At the four 𝜋-twist sectors, the bent and straight Hamiltonians are related by onsite signs
+𝑔𝑟 = (−1) 𝑛𝑥𝜒𝑥(𝑟)+𝑛𝑦𝜒𝑦(𝑟), (Φ 𝑥, Φ𝑦) = (𝑛 𝑥𝜋, 𝑛𝑦𝜋).
+The endpoint flux sectors are therefore unchanged. At intermediate angles the pairing rule cos 𝛼𝑏 does
+not make the entire deformation a pure gauge change; geometric Berry contributions can differ. In the
+size scaling, the sets 𝑆𝑥, 𝑆𝑦 keep this fixed microscopic extent as 𝐿 increases.
+Antiunitary symmetries and finite-size evidence
+For the original straight cuts, the additional antiunitary symmetries constrain the closed-cycle phase to
+discrete values. The signed phases in the two even-Chern regions are
+𝜃𝐶 = 𝜃 ∗ = {0, 𝜈 𝑀 = 0,−𝜋/2, 𝜈 𝑀 = 2, 𝜃𝑅 = 0 ( mod 2𝜋).
+The vanishing reference is a statement about the complete reference cycle. In the 𝜈𝑀 = 2 phase, its two
+full single-cut loops each contribute 𝜋 modulo 2𝜋, whose sum is zero modulo 2𝜋. A symmetry-adapted
+real gauge can make the connection vanish on each leg, while gauge transitions between legs retain the
+closed-loop holonomy. Large-size straight phases were used as symmetry-quantized anchors calibrated by
+signed small-system calculations; the large-size numerical calculation evaluates deformation corrections.
+Symmetry checks through 𝐿 = 50 establish the constraints but do not independently select their discrete
+branch.
+For deformed cuts, 𝜃𝑅 is generally nonzero, and a single finite-size subtraction is not exactly quantized.
+We kept the same microscopic bends while increasing the torus size:
+𝐿 = 6, 8, 10, 12, 16, 20, 30, 40, 50, Δ/𝑡 = 0.25.
+Define the residual using the branch continuous near 𝜃∗:
+𝜖𝐿 = Θ𝐿 − 𝜃∗𝜋 .
+𝑚/𝑡 𝜈 𝑀 𝜖6 𝜖50
+−5 0 −2.824 × 10 −5 ≃ −2.2 × 10 −12
+−4.25 0 −5.002 × 10 −5 −2.9395 × 10−7
+−3.75 2 −4.379 × 10 −5 +2.7723 × 10 −7
+−2 2 −1.187 × 10 −5 unresolved
+Table 1. Subtraction residuals for fixed microscopic bends. The numerical reporting floor is 5 × 10−13 in
+units of 𝜋; refinement differences are practical error estimates, not rigorous bounds.
+3
+
+--- PAGE 4 ---
+(a) Original straight cuts
+ (b) Fixed jagged cuts
+0 1 2 3 4 5
+x
+0
+1
+2
+3
+4
+5
+y
+left = right
+(c) Unfolded periodic lattice
+0 1 2 3 4 5
+x
+0
+1
+2
+3
+4
+5
+y
+left = right
+(d) Exact deformed bond map
+Spatial cuts on the L = 6 torus
+Arrowheads mark negative coefficients; other colored bonds have coefficient +1.
+Opposite edges are identified. Split edge segments represent one wrap bond.
+αb = Ax(b)Φx + Ay(b)Φy, hb ↦ eiαbhb, Db ↦ cos(αb)Db
+Ax ≠ 0: Φx-twisted bonds Ay ≠ 0: Φy-twisted bonds
+Figure 1: Exact original and deformed bond sets for 𝐿 = 6 , embedded on a torus (top) and unfolded
+(bottom). Thick blue and orange links carry Φ𝑥 and Φ𝑦, respectively. Arrowheads in the flat maps mark
+coeﬀicient −1; other colored bonds have coeﬀicient +1. Dashed boxes mark identified boundaries, and
+the two halves of a wrap bond count as one bond. The dual branch-cut curves cross the highlighted
+bonds and are not drawn. Both choices preserve their winding and single dual-cut intersection; each
+geometry is used for both 𝐶 and 𝑅.
+4
+
+--- PAGE 5 ---
+Figure 2: Magnitude of the subtraction residual. Small sizes can exhibit sign changes, as recorded in the
+underlying data. Triangles mark values unresolved by the refinement check.
+At 𝑚/𝑡 = −2 and 𝐿 = 50 , for example,
+𝜃𝐶
+𝜋 ≃ −0.500445660829, 𝜃𝑅𝜋 ≃ −0.000445660829.
+The individual geometric offsets survive, while their difference agrees with −1/2 within numerical accu-
+racy. The dimensionless raw residual is 𝜖50 ≃ 8.7 × 10−17, below the reporting floor; it is not evidence of
+exact finite-size equality.
+These are actual finite-torus calculations. A momentum-block and local-defect reduction includes all
+modes while avoiding a full 10,000 × 10,000 diagonalization at 𝐿 = 50 . The deformation corrections were
+checked against small-system signed Pfaﬀian calculations and refined in twist, homotopy, and frequency
+quadrature.
+Deep in the trivial phase, an exponential fit over 𝐿 = 10 -40 gives an effective decay length of approx-
+imately 2.60 cells. Convergence is slower near the transition. Fits with a zero asymptote assume that
+limit; allowing an offset makes near-transition extrapolations sensitive to the fit window and prefactor.
+The data through 𝐿 = 50 alone do not determine an exact near-transition thermodynamic limit.
+Why the geometric contribution cancels
+On each leg, the inactive twist is 0 or 𝜋. For this interpolation, its spatial cut can be displaced by a
+static ℤ2 gauge transformation . After cancellation of common legs, the change in Θ𝐿 caused by a
+local bend compares the same local response in periodic and antiperiodic transverse sectors.
+Assuming a gap uniform in 𝐿 along the protocols and throughout the full local interpolation between the
+straight and bent cuts, the distant transverse holonomy becomes locally indistinguishable as 𝐿 grows.
+The connected geometric correction is consequently expected to decay, even though 𝐶 and 𝑅 retain
+5
+
+--- PAGE 6 ---
+matching nonzero offsets. This argument applies to the matched, fixed-bend family; arbitrary gapped
+interpolations between the four endpoints need not have the same holonomy.
+The antiunitary symmetries therefore supply a convenient constrained representative. Reference sub-
+traction provides a way to remove local geometric contributions without requiring those additional sym-
+metries.
+Connection to monodromy-defect braiding
+A fermion-parity defect 𝑣 is a 𝜋-flux: a fermion 𝜓 encircling it acquires 𝑀𝜓𝑣 = −1. Gauging fermion parity
+turns this extrinsic defect into a deconfined flux anyon. Winding such a flux around a noncontractible
+torus cycle changes the complementary fermionic boundary condition, motivating the identification of
+twist-sector transports with defect Wilson loops.
+Let 𝑋 and 𝑌 now denote the corresponding ideal loop transports of the same defect species in the
+topological limit. Choose their orientation so that
+𝑋𝑌 = 𝑀 𝑣𝑣𝑌 𝑋,
+where 𝑀𝑣𝑣 is the full-braid monodromy. With operators acting rightmost first, the chronological protocols
+give
+𝑈𝐶 = 𝑌 𝑋𝑌 𝑋, 𝑈 𝑅 = 𝑌 2𝑋2, 𝑈 𝐶 = 𝑌 (𝑋𝑌 )𝑋 = 𝑀 𝑣𝑣𝑈𝑅.
+The relative holonomy isolates one Wilson-loop interchange. This does not require 𝑋2 = 𝑌 2 = 1: in the
+𝜈𝑀 = 2 phase, 𝑣 × 𝑣 = 𝜓 , so the squared operators can be fermion loops. The reference removes the
+shared squared operations.
+Comparing different orders of the same movement operators is an established way to cancel extraneous
+geometric phases; see Kawagoe and Levin, Eq. (1.1) . For the present seam interpolation, identifying the
+microscopic transports with these Wilson loops, up to matched local dressing, is the additional physical
+step beyond observing numerical convergence.
+With the numerical phase convention above, the resulting identification is
+lim
+𝐿→∞
+𝑒−𝑖Θ𝐿 = 𝑀 𝑣𝑣.
+For identical Abelian parity vortices at even 𝜈𝑀 , write their topological spin as 𝜗𝑣. The sixteen-fold
+classification gives
+𝜗𝑣 = 𝑒 𝑖𝜋𝜈𝑀/8, 𝑀 𝑣𝑣 = 𝜗𝑣×𝑣𝜗2𝑣 = 𝑒 𝑖𝜋𝜈𝑀/4.
+At 𝜈𝑀 = 2, the fusion rule 𝑣 × 𝑣 = 𝜓 and 𝜗𝜓 = −1 give
+𝑀𝑣𝑣 = −1𝑒𝑖𝜋/2 = 𝑖.
+The single-exchange phase is 𝜋/4, whereas the full-braid phase is 𝜋/2. At 𝜈𝑀 = 0 , same-species mon-
+odromy is 1. These are the predictions in Kitaev, Tables 2-3 and Eq. (216) . Thus the extracted
+forward-overlap values 0 and −𝜋/2 correspond to physical holonomies 1 and 𝑖 for the stated orientation.
+6
+
+--- PAGE 7 ---
+Species and orientation are essential. At 𝜈𝑀 = 2 , the other flux species is ̄ 𝑣 = 𝑣𝜓, and 𝑀𝑣 ̄ 𝑣 = −𝑖 .
+Binding a fermion to one defect, or reversing the braid orientation, changes the answer. A consistent
+continuation from the same signed 𝜋-flux convention in the charge-conserving limit can fix the species
+identification; matching self-twist conventions is also required. Monodromy alone determines less than
+the complete exchange data: its period in 𝜈𝑀 is eight, and taking its square root leaves a sign ambiguity.
+Scope of the conclusion
+The calculations show strong finite-size suppression of the connected geometric contribution for the
+tested fixed bends. Together with a gapped, local identification of the seam transports as defect Wilson
+loops, they support interpreting the extracted universal relative holonomy as parity-defect monodromy.
+The extra antiunitary symmetries simplify its microscopic extraction; they do not supply the topological
+protection of the defect statistics.
+The numerical scaling, the locality argument, and the Wilson-loop identification are distinct ingredients.
+The remaining microscopic justification is to establish the last identification with fixed species and
+orientation. No conclusion about non-Abelian defect braiding follows from the parity-obstructed scalar
+cycle in the odd-Chern region.
+Sources and calculation files
+• Source draft: Lu Zhang, Shang-qiang Ning, Hoi Chun Po, Xue-Yang Song, and Xuzhe Ying,
+Microscopic vortex braiding from many-body Berry phases , December 3, 2026; supplied as
+SET_Transition_2DJWT (1).pdf .
+• Kitaev, Anyons in an exactly solved model and beyond , Annals of Physics 321, 2-111 (2006).
+• Kawagoe and Levin, Microscopic definitions of anyon data , Physical Review B 101, 115113 (2020).
+• Finite-size data , separate crossing and reference curves , and fit assumptions and sensitivity .
+• Exact highlighted-bond data and geometry and symmetry audit .
+• Full reproduction bundle , including the numerical implementation and validation results.
+7

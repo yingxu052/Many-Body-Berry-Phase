@@ -1,0 +1,13 @@
+# Recomputed Fig. 2
+
+Run `python recompute.py` and `python plot_fig2.py` with Python 3, NumPy, SciPy, and Matplotlib. Both scripts write beside themselves. The CSV contains independent bulk Chern and twist-cycle results.
+
+Units are t=t1=1, Delta_p=Delta and Delta_s=Delta/2. Positive-direction hopping matrices are -sigma_z+i sigma_{x,y}. The directed pair blocks in the upper-right BdG matrix are i Delta sigma_z/2 and Delta sigma_z/2 on x and y, respectively, with reverse pair blocks fixed by antisymmetry. The onsite pairing is -i Delta sigma_y/2. These choices Fourier transform to Eqs. (9–11). Only seam bonds are changed, by exp(i Phi) on forward hopping and cos(Phi) on pairing. The printed real-space coefficients in Eqs. (12–13) do not all reduce to Eqs. (10–11) at Phi=0.
+
+The Chern number is the sum of oriented determinant-link plaquette phases for the two negative-energy BdG bands on a periodic 40 x 40 momentum grid. The plaquette order is +kx,+ky,-kx,-ky and the phase is +arg, specifying the sign convention.
+
+The many-body calculation uses a separate real-space Hamiltonian on a 6 x 6 torus. The four vertices in units of pi are (0,0), (1,0), (1,1), (2,1), with the final (2,2) identified with (0,0). There are 10 links per leg. The reported angle is minus the argument of the closed product of forward overlaps, in units of pi. For paired states, the overlap phase is obtained by pivoted Pfaffian elimination in a common Thouless chart. Positive real normalization factors cancel. The fixed overall Pfaffian sign is +1 for 72 orbitals; a constant per-link convention also cancels for this even number of links. Zero pairing uses Slater determinants. Corner parities are obtained from the determinant of the full canonical Bogoliubov transformation. Opposite parities at two vertices certify an intervening ground-state crossing. We omit a scalar Berry phase at those points and at gapless vertices.
+
+In the CSV, bulk_mesh_gap is the lowest positive quasiparticle energy on the momentum grid (zero up to roundoff at a transition). The twist gap is the smallest positive energy at the 40 sampled angles, or zero when a crossing is detected by parity or by a zero-energy vertex. It is not a minimization over continuous twist. The last column is the smallest many-body overlap magnitude used in a completed loop, with zero a stop flag. NaN Chern denotes a bulk gap closing. NaN Berry phase denotes a ground-state degeneracy somewhere on the cycle.
+
+The lines in the figure are the Gamma-point conditions m=-4 +/- Delta/2. Markers use independently computed Chern values (shape) and Berry results (color).

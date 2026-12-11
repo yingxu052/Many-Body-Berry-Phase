@@ -1,0 +1,192 @@
+% Draft subsection for Sec. II of "Microscopic vortex braiding from many-body Berry phases".
+% Suggested placement: at the end of Sec. II, immediately before Sec. III.
+% This file is a fragment intended for \input{section2_reference_subtraction}.
+% It requires amsmath and amssymb.
+%
+% IMPORTANT CONVENTION CHECK:
+% This draft follows the note's forward-overlap and orientation conventions.
+% In particular, theta_C = -pi/2 and theta_R = 0 for nu_M = 2, whereas the
+% current manuscript reports theta_BP = +pi/2. Reconcile the overlap,
+% orientation, and Berry-phase sign conventions throughout before insertion.
+%
+% CITATION KEYS:
+% Kitaev2006 and KawagoeLevin2020 are descriptive placeholders. Replace them
+% with the main manuscript's bibliography keys (Refs. [4] and [33] in the PDF).
+
+\subsection{Reference subtraction and parity-defect monodromy}
+\label{subsec:reference-subtraction}
+
+The additional antiunitary symmetries provide a convenient way to quantize the
+Berry phase along $\Gamma_*$, but they are not essential to isolating the
+universal relative holonomy. A microscopic adiabatic cycle generally contains
+both statistical contributions and local geometric contributions associated
+with the particular interpolation. To separate them, we compare the crossing
+cycle $C\equiv\Gamma_*$ with a reference cycle $R$ that uses the same spatial
+cuts but changes their temporal ordering. Explicitly,
+\begin{align}
+C &: (0,0)\rightarrow(\pi,0)\rightarrow(\pi,\pi)
+     \rightarrow(2\pi,\pi)\rightarrow(2\pi,2\pi), \nonumber\\
+R &: (0,0)\rightarrow(2\pi,0)\rightarrow(2\pi,2\pi).
+\label{eq:crossing-and-reference-cycles}
+\end{align}
+Let $X$ and $Y$ denote elementary operations that advance $\Phi_x$ and $\Phi_y$
+by $\pi$, respectively. The chronological sequences are then $C=XYXY$ and
+$R=XXYY$. Thus $R$ retains the same two full single-cut loops as $C$, but does
+not interleave them.
+
+For this subsection, we use the forward-overlap convention
+\begin{equation}
+\theta_\Gamma=\operatorname{Arg}\prod_j
+\langle\Psi_j|\Psi_{j+1}\rangle,
+\qquad
+\Theta_L=\operatorname{Arg}\exp\!\left[i(\theta_C-\theta_R)\right],
+\label{eq:subtracted-phase}
+\end{equation}
+where the product includes the closing overlap and all phases are understood
+modulo $2\pi$. The usual adiabatic Berry phase is $\gamma_\Gamma=-\theta_\Gamma$,
+so the corresponding physical holonomy is $e^{-i\theta_\Gamma}$. For straight
+cuts, the antiunitary symmetries give
+\begin{equation}
+\theta_R=0,
+\qquad
+\Theta_*=\theta_C=
+\begin{cases}
+0, & \nu_M=0,\\
+-\pi/2, & \nu_M=2,
+\end{cases}
+\pmod{2\pi}.
+\label{eq:straight-cut-anchor}
+\end{equation}
+The vanishing of $\theta_R$ is a property of the complete reference cycle: for
+$\nu_M=2$, its two full single-cut loops each contribute $\pi$ modulo $2\pi$,
+and their sum vanishes modulo $2\pi$.
+
+To test the robustness of this subtraction, we locally deform the two spatial
+cuts while keeping the trajectories in Eq.~\eqref{eq:crossing-and-reference-cycles}
+fixed. If a positive directed bond is $b:\mathbf r\rightarrow\mathbf r'$, its
+twist angle is $\alpha_b=A_x(b)\Phi_x+A_y(b)\Phi_y$. A local deformation can be
+written as
+\begin{equation}
+A_a(b)=A_a^{(0)}(b)+\chi_a(\mathbf r)-\chi_a(\mathbf r'),
+\qquad a=x,y,
+\label{eq:deformed-cuts}
+\end{equation}
+where $\chi_a$ has fixed microscopic support. At the four $\pi$-twist sectors,
+the bent and straight Hamiltonians are related by the onsite signs
+\begin{equation}
+g_{\mathbf r}=(-1)^{n_x\chi_x(\mathbf r)+n_y\chi_y(\mathbf r)},
+\qquad
+(\Phi_x,\Phi_y)=(n_x\pi,n_y\pi),
+\label{eq:endpoint-gauge-relation}
+\end{equation}
+so the endpoint flux sectors are unchanged. At intermediate angles, however,
+the pairing interpolation $D_b(\boldsymbol\Phi)=\cos\alpha_b\,D_b(0)$ prevents
+the deformation from being a pure gauge transformation. The bends break the
+two explicitly used straight-cut antiunitary symmetries and generate local
+geometric offsets; in particular, $\theta_R$ need not vanish at finite size.
+
+We keep the microscopic bends fixed and increase the linear system size through
+$L=6$, $8$, $10$, $12$, $16$, $20$, $30$, $40$, and $50$ at $\Delta/t=0.25$.
+Defining the residual on the branch continuous near $\Theta_*$ by
+\begin{equation}
+\epsilon_L=\frac{\Theta_L-\Theta_*}{\pi},
+\label{eq:subtraction-residual}
+\end{equation}
+we find strong finite-size suppression in both even-Chern regions. Near the
+transition, $|\epsilon_{50}|$ is approximately $3\times10^{-7}$ at the tested
+points $m/t=-4.25$ ($\nu_M=0$) and $m/t=-3.75$ ($\nu_M=2$), compared with
+residuals of order $10^{-5}$ at $L=6$. A representative set of phases at
+$m/t=-2$ and $L=50$ is
+\begin{equation}
+\frac{\theta_C}{\pi}\simeq-0.500445660829,
+\qquad
+\frac{\theta_R}{\pi}\simeq-0.000445660829.
+\label{eq:shared-geometric-offset}
+\end{equation}
+The individual cycles therefore retain matching geometric offsets, whereas
+their difference agrees with $-1/2$ within numerical accuracy. This agreement
+at a large finite size should not be interpreted as exact quantization at every
+finite $L$. Deep in the trivial phase, an exponential fit over $L=10$--$40$
+gives an effective decay length of approximately $2.60$ unit cells. Convergence
+is slower near the transition, and the data through $L=50$ alone do not fix an
+exact near-transition thermodynamic limit.
+
+The expected cancellation can be understood from the matched local structure
+of the two protocols. On each leg, the inactive twist is either $0$ or $\pi$,
+and its spatial cut can be displaced by a static $\mathbb Z_2$ gauge
+transformation. After the common legs cancel, the bend-induced change in
+$\Theta_L$ compares the same local response in periodic and antiperiodic
+transverse sectors. Assuming a gap uniform in $L$ along both protocols and
+throughout the local interpolation between straight and bent cuts, the distant
+transverse holonomy becomes locally indistinguishable as $L$ increases. The
+connected geometric correction is therefore expected to decay, even when $C$
+and $R$ retain nonzero matching offsets. This argument applies to the matched,
+fixed-bend family; arbitrary gapped interpolations between the same four
+endpoints need not have identical holonomies.
+
+The subtracted holonomy has a direct defect-braiding interpretation. A
+fermion-parity defect $v$ is a $\pi$ flux, and gauging fermion parity turns it
+into a deconfined flux anyon. Winding this flux around a noncontractible torus
+cycle changes the complementary fermionic boundary condition. We accordingly
+identify the twist-sector transports with defect Wilson loops, up to matched
+local dressing. Let $X$ and $Y$ now denote ideal loop transports of the same
+defect species in the topological limit, with orientation chosen so that
+\begin{equation}
+XY=M_{vv}YX,
+\label{eq:wilson-loop-monodromy}
+\end{equation}
+where $M_{vv}$ is the full-braid monodromy. With operators acting rightmost
+first, the chronological protocols give
+\begin{equation}
+U_C=YXYX,
+\qquad
+U_R=Y^2X^2,
+\qquad
+U_C=Y(XY)X=M_{vv}U_R.
+\label{eq:protocol-operator-identity}
+\end{equation}
+The reference therefore removes the shared squared operations and isolates one
+Wilson-loop interchange. Importantly, this argument does not assume
+$X^2=Y^2=1$: for $\nu_M=2$, $v\times v=\psi$, so the squared operations can be
+fermion loops. Comparing different orderings of the same movement operations to
+cancel extraneous geometric phases is also the strategy underlying microscopic
+definitions of anyon data~\cite{KawagoeLevin2020}. With the phase convention in
+Eq.~\eqref{eq:subtracted-phase}, the identification is
+\begin{equation}
+\lim_{L\rightarrow\infty}e^{-i\Theta_L}=M_{vv}.
+\label{eq:holonomy-monodromy-identification}
+\end{equation}
+
+For identical Abelian parity vortices at even $\nu_M$, the sixteen-fold way
+gives~\cite{Kitaev2006}
+\begin{equation}
+\vartheta_v=e^{i\pi\nu_M/8},
+\qquad
+M_{vv}=\frac{\vartheta_{v\times v}}{\vartheta_v^2}
+=e^{i\pi\nu_M/4},
+\label{eq:sixteenfold-monodromy}
+\end{equation}
+where $\vartheta_a$ denotes topological spin. Hence $M_{vv}=1$ for $\nu_M=0$.
+For $\nu_M=2$, $v\times v=\psi$ and $\vartheta_\psi=-1$ imply
+\begin{equation}
+M_{vv}=\frac{-1}{e^{i\pi/2}}=i.
+\label{eq:nu2-monodromy}
+\end{equation}
+Thus the single-exchange phase is $\pi/4$, whereas the full-braid phase is
+$\pi/2$. The extracted forward-overlap values $0$ and $-\pi/2$ consequently
+correspond to physical monodromies $1$ and $i$ for the stated orientation.
+
+Species and orientation are essential to this identification. At $\nu_M=2$, the
+other flux species is $\bar v=v\psi$, and $M_{v\bar v}=-i$; binding a fermion to
+one defect or reversing the braid orientation changes the result. Moreover,
+monodromy alone contains less information than the complete exchange data: it
+has period eight in $\nu_M$, and taking its square root leaves a sign ambiguity.
+Numerical convergence, the locality argument, and the identification of seam
+transports with defect Wilson loops are therefore distinct ingredients. The
+last step requires a gapped, local continuation with fixed defect species and
+orientation. Within these assumptions, reference subtraction extracts
+parity-defect monodromy without relying on the additional antiunitary
+symmetries; those symmetries simplify the microscopic extraction but do not
+themselves provide topological protection. No conclusion about non-Abelian
+defect braiding follows from the parity-obstructed scalar cycle in the
+odd-Chern region.

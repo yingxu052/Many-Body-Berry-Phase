@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "left_point": 0,
+      "right_point": 1,
+      "wick_overlap": {
+        "real": 0.9939559890978417,
+        "imag": 0.07039741288608753
+      },
+      "fock_overlap": {
+        "real": 0.9939559890978967,
+        "imag": 0.07039741288610261
+      },
+      "absolute_error": 5.709591256399654e-14
+    },
+    {
+      "left_point": 63,
+      "right_point": 0,
+      "wick_overlap": {
+        "real": 0.9941150406325588,
+        "imag": -0.053345262129781634
+      },
+      "fock_overlap": {
+        "real": 0.9941150406325701,
+        "imag": -0.0533452621297956
+      },
+      "absolute_error": 1.7912059433289206e-14
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "lattice": [
+    4,
+    4
+  ],
+  "parameters": {
+    "t": 1.0,
+    "t1": 1.0,
+    "m": -2.0,
+    "delta_p": 0.25,
+    "delta_s": 0.125,
+    "alpha_x": 0.17,
+    "alpha_y": 0.29
+  },
+  "projection_convention": "P(g)=product_r[1-g n_{c,r} n_{d,r}]; g=0 unprojected, g=1 full",
+  "method": "Exact normalized Gaussian/Gutzwiller overlaps using Wick-Pfaffian subset sums",
+  "steps_per_leg": 1,
+  "path_vertices": {
+    "C": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        3.141592653589793,
+        0.0
+      ],
+      [
+        3.141592653589793,
+        3.141592653589793
+      ],
+      [
+        6.283185307179586,
+        3.141592653589793
+      ],
+      [
+        6.283185307179586,
+        6.283185307179586
+      ]
+    ],
+    "R": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        3.141592653589793,
+        0.0
+      ],
+      [
+        6.283185307179586,
+        0.0
+      ],
+      [
+        6.283185307179586,
+        3.141592653589793
+      ],
+      [
+        6.283185307179586,
+        6.283185307179586
+      ]
+    ]
+  },
+  "real_space_bloch_maximum_error": 2.6645352591003757e-15,
+  "hamiltonian_endpoint_closure_error": 2.817430187029739e-15,
+  "cycles": {
+    "C": {
+      "minimum_bdg_gap": 1.7838050952824707,
+      "parities": [
+        0
+      ],
+      "reference_mask": 2863311530,
+      "maximum_reference_condition": 5.927727807256064,
+      "results": {
+        "0.0": {
+          "g": 0.0,
+          "number_of_links": 4,
+          "total_unwrapped_link_phase_radians": -1.5691424373602874,
+          "berry_phase_radians": -1.5691424373602874,
+          "berry_phase_over_pi": -0.49947355064230897,
+          "minimum_link_magnitude": 0.10204776479194676,
+          "minimum_norm_fraction": 1.0,
+          "links": [
+            {
+              "cycle": "C",
+              "g": 0.0,
+              "initial_point": 0,
+              "final_point": 1,
+              "phi_initial": [
+                0.0,
+                0.0
+              ],
+              "phi_final": [
+                3.141592653589793,
+                0.0
+              ],
+              "normalized_overlap": {
+                "real": 0.1518954405228755,
+                "imag": -0.06536655254022199
+              },
+              "magnitude": 0.16536326993208622,
+              "phase": -0.4063842374221188,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "C",
+              "g": 0.0,
+              "initial_point": 1,
+              "final_point": 2,
+              "phi_initial": [
+                3.141592653589793,
+                0.0
+              ],
+              "phi_final": [
+                3.141592653589793,
+                3.141592653589793
+              ],
+              "normalized_overlap": {
+                "real": 0.2745511326043694,
+                "imag": -0.03221204076846575
+              },
+              "magnitude": 0.2764343321384147,
+              "phase": -0.11679225312513439,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "C",
+              "g": 0.0,
+              "initial_point": 2,
+              "final_point": 3,
+              "phi_initial": [
+                3.141592653589793,
+                3.141592653589793
+              ],
+              "phi_final": [
+                6.283185307179586,
+                3.141592653589793
+              ],
+              "normalized_overlap": {
+                "real": 0.2387600036604065,
+                "imag": -0.03932885985520733
+              },
+              "magnitude": 0.24197747532658462,
+              "phase": -0.16325529997736116,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "C",
+              "g": 0.0,
+              "initial_point": 3,
+              "final_point": 0,
+              "phi_initial": [
+                6.283185307179586,
+                3.141592653589793
+              ],
+              "phi_final": [
+                0.0,
+                0.0
+              ],
+              "normalized_overlap": {
+                "real": 0.06480641320882174,
+                "imag": -0.07882813651254192
+              },
+              "magnitude": 0.10204776479194676,
+              "phase": -0.8827106468356729,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "R": {
+      "minimum_bdg_gap": 1.7838050952824707,
+      "parities": [
+        0
+      ],
+      "reference_mask": 2863311530,
+      "maximum_reference_condition": 5.927727807256067,
+      "results": {
+        "0.0": {
+          "g": 0.0,
+          "number_of_links": 4,
+          "total_unwrapped_link_phase_radians": -3.885780586188048e-16,
+          "berry_phase_radians": -3.885780586188048e-16,
+          "berry_phase_over_pi": -1.236882376124701e-16,
+          "minimum_link_magnitude": 0.10204776479194672,
+          "minimum_norm_fraction": 1.0,
+          "links": [
+            {
+              "cycle": "R",
+              "g": 0.0,
+              "initial_point": 0,
+              "final_point": 1,
+              "phi_initial": [
+                0.0,
+                0.0
+              ],
+              "phi_final": [
+                3.141592653589793,
+                0.0
+              ],
+              "normalized_overlap": {
+                "real": 0.1518954405228755,
+                "imag": -0.06536655254022199
+              },
+              "magnitude": 0.16536326993208622,
+              "phase": -0.4063842374221188,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "R",
+              "g": 0.0,
+              "initial_point": 1,
+              "final_point": 2,
+              "phi_initial": [
+                3.141592653589793,
+                0.0
+              ],
+              "phi_final": [
+                6.283185307179586,
+                0.0
+              ],
+              "normalized_overlap": {
+                "real": 0.15189544052287562,
+                "imag": 0.06536655254022217
+              },
+              "magnitude": 0.1653632699320864,
+              "phase": 0.40638423742211954,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "R",
+              "g": 0.0,
+              "initial_point": 2,
+              "final_point": 3,
+              "phi_initial": [
+                6.283185307179586,
+                0.0
+              ],
+              "phi_final": [
+                6.283185307179586,
+                3.141592653589793
+              ],
+              "normalized_overlap": {
+                "real": 0.0648064132088218,
+                "imag": 0.07882813651254181
+              },
+              "magnitude": 0.10204776479194672,
+              "phase": 0.8827106468356718,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            },
+            {
+              "cycle": "R",
+              "g": 0.0,
+              "initial_point": 3,
+              "final_point": 0,
+              "phi_initial": [
+                6.283185307179586,
+                3.141592653589793
+              ],
+              "phi_final": [
+                0.0,
+                0.0
+              ],
+              "normalized_overlap": {
+                "real": 0.06480641320882174,
+                "imag": -0.07882813651254192
+              },
+              "magnitude": 0.10204776479194676,
+              "phase": -0.8827106468356729,
+              "norm1_fraction": 1.0,
+              "norm2_fraction": 1.0,
+              "elapsed_seconds": 0.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "topological_subtraction": {
+    "0.0": {
+      "g": 0.0,
+      "unwrapped_theta_C_minus_theta_R_radians": -1.569142437360287,
+      "theta_top_radians": -1.569142437360287,
+      "theta_top_over_pi": -0.4994735506423088
+    }
+  }
+}
